@@ -1,0 +1,60 @@
+" ==========================================
+" CONFIGURACION VIM BÁSICA - INGENIERIA UAMI
+" ==========================================
+
+" --- 0. Tecla Maestra ---
+let mapleader = " "   " Define la barra espaciadora como tu tecla Leader
+
+" Espacio + h abre tu manual en una nueva pestaña
+nnoremap <Leader>h :tabnew ~/.vim/manual.txt<CR>
+
+" --- 1. Interfaz y Visuales ---
+set cursorline        " Resalta la línea donde está el cursor
+set number            " Número absoluto
+set relativenumber    " Números relativos híbridos
+set laststatus=2      " Barra de estado inferior siempre visible
+syntax on             " Activa el motor de sintaxis
+set showmatch         " Resalta cierres de llaves/paréntesis
+colorscheme desert    " Tema oscuro integrado
+
+" --- 2. Interacción y Portapapeles ---
+set mouse=a           " Habilita mouse
+set clipboard=unnamedplus " Copiar y pegar con el sistema operativo
+set ignorecase        " Búsqueda inteligente
+set smartcase
+
+" --- 3. Indentación Estándar (4 Espacios) ---
+set tabstop=4
+set shiftwidth=4
+set expandtab
+set autoindent
+set smartindent
+
+" --- 4. Explorador de Archivos ---
+let g:netrw_banner=0
+let g:netrw_liststyle=3
+nnoremap <Leader>n :Vexplore<CR>
+
+" ==========================================
+" 5. AUTOCOMPLETADO INTELIGENTE (COC.NVIM)
+" ==========================================
+" Si el menú de sugerencias de Node está abierto, Tab baja por las opciones.
+" Si no está abierto, Tab funciona de forma normal sin romper tus snippets modulares.
+inoremap <silent><expr> <TAB> coc#pum#visible() ? coc#pum#next(1) : CheckBackspace() ? "\<Tab>" : coc#refresh()
+inoremap <expr><S-TAB> coc#pum#visible() ? coc#pum#prev(1) : "\<C-h>"
+inoremap <silent><expr> <CR> coc#pum#visible() ? coc#pum#confirm() : "\<CR>"
+
+function! CheckBackspace() abort
+  let col = col('.') - 1
+  return !col || getline('.')[col - 1]  =~# '\s'
+endfunction
+
+" ==========================================
+" 6. SISTEMA MODULAR (CARGA DE LENGUAJES)
+" ==========================================
+filetype plugin indent on
+source ~/.vim/plugins.vim" --- Auto-recarga Inteligente ---
+" Si modificas el .vimrc o los plugins desde cualquier sesión, Vim se auto-aplica
+" las actualizaciones al guardar sin necesidad de ejecutar comandos manuales
+autocmd! BufWritePost ~/.vimrc source ~/.vimrc
+autocmd! BufWritePost ~/.vim/plugins.vim source ~/.vimrc

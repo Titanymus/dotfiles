@@ -1,0 +1,26 @@
+================================================================================
+MANUAL DE CONFIGURACIÓN Y ENTORNO DE DESARROLLO VIM
+================================================================================
+
+1. MAPA DE SISTEMA DE ARCHIVOS (ARQUITECTURA)
+--------------------------------------------------------------------------------
+~/.vimrc                  <- Configuración core, interfaz y mapeos universales.
+~/.vim/plugins.vim        <- Orquestador de plugins externos (coc.nvim, etc).
+~/.vim/ftplugin/java.vim  <- Snippets interactivos y compilador nativo de Java.
+
+2. CONTROLES DE INTERFAZ E INTELIGENCIA
+--------------------------------------------------------------------------------
+<SPACE> n  : Abre el explorador de archivos Netrw en formato de árbol.
+<SPACE> h  : Despliega este manual de referencia en una pestaña nueva.
+F5         : Guarda, compila automáticamente y ejecuta tu código en consola.
+
+3. MOTOR DE INTELIGENCIA DE NODE.JS (LSP)
+--------------------------------------------------------------------------------
+* El sistema resalta clases, métodos y tipos de datos con colores semánticos.
+* Escribir un objeto seguido de un punto (.) despliega sus métodos reales.
+* Mientras el menú flotante esté abierto:
+  -> [Tab]       : Baja por la lista de sugerencias.
+  -> [Shift+Tab] : Sube por la lista de sugerencias.
+  -> [Enter]     : Confirma y autocompleta el método seleccionado.
+
+================================================================================
